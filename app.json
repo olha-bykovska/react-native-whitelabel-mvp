@@ -1,0 +1,17 @@
+{
+  "expo": {
+    "name": "WhitelabelApp",
+    "slug": "whitelabel-app",
+    "extra": {
+      "eas": {
+        "projectId": "df914356-dd43-475c-a0ff-71eb81a507f2"
+      }
+    },
+    "runtimeVersion": "1.0.0",
+    "updates": {
+      "url": "https://u.expo.dev/df914356-dd43-475c-a0ff-71eb81a507f2"
+    },
+    "android": {},
+    "ios": {}
+  }
+}

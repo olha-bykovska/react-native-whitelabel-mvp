@@ -1,0 +1,10 @@
+{
+  "id": "core",
+  "appName": "Main App",
+  "android": {
+    "applicationId": "com.olha.whitelabel"
+  },
+  "ios": {
+    "bundleIdentifier": "com.olha.whitelabel"
+  }
+}

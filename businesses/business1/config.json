@@ -1,0 +1,10 @@
+{
+  "id": "business1",
+  "appName": "Business One",
+  "android": {
+    "applicationId": "com.olha.businessone"
+  },
+  "ios": {
+    "bundleIdentifier": "com.olha.businessone"
+  }
+}
