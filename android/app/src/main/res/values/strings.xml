@@ -1,5 +1,5 @@
 <resources>
-  <string name="expo_runtime_version">1.0.0</string>
+  <string name="expo_runtime_version">1.0.6</string>
   <string name="expo_update_url" translatable="false">
     https://u.expo.dev/df914356-dd43-475c-a0ff-71eb81a507f2
   </string>

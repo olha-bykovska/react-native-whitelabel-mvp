@@ -81,3 +81,4 @@ play-store-key.json
 !.yarn/versions
 
 .expo/
+dist/

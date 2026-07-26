@@ -12,20 +12,28 @@ to run the main application, not whitelabel, run from root
 ```
 npm run android
 ```
-to release the main application, not whitelabel, run from root
-```
-npm run release-android
-```
 to run the whitelabel application for business "business1", run from root
 ```
 npm run android -- --business=business1
 ```
-to release the whitelabel application for business "business1", run from root
+#### iOS
+```
+pod install
+npm run ios
+```
+
+### Release
+#### Android
+to release the main application, not whitelabel, run from root and get the aab file.
+```
+npm run release-android
+```
+to release the whitelabel application for business "business1", run from root and get the aab file.
 ```
 npm run release-android -- --business=business1
 ```
 to release any application with fastlane, run from root/android  
-Business configuration must be defined in root/businesses/<business_name>, 
+Business configuration must be defined in root/businesses/<business_name>,
 track can be internal, alpha, beta, <track_name> or production,   
 release_status can be draft, inProgress, halted or completed.  
 For development recommended to use track:internal and release_status:completed, for production use track:production and release_status:draft.
@@ -42,8 +50,18 @@ bundle exec fastlane android release_all \
   track:internal \
   release_status:completed
 ```
-#### iOS
+
+### OTA updates
+To release an OTA update for the application, run from root the following command. Platform can be android or ios.
+Channel is core-production for the main application, and business1-production for the whitelabel application.
 ```
-pod install
-npm run ios
+eas update \
+  --channel core-production \
+  --platform android \
+  --environment production \
+  --message "Test OTA"
+```
+You must be logged in to EAS
+```
+npx eas-cli@latest login
 ```

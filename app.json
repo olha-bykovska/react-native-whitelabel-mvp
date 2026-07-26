@@ -7,9 +7,8 @@
         "projectId": "df914356-dd43-475c-a0ff-71eb81a507f2"
       }
     },
-    "runtimeVersion": {
-      "policy": "appVersion"
-    },
+    "version": "1.0.6",
+    "runtimeVersion": "1.0.6",
     "updates": {
       "url": "https://u.expo.dev/df914356-dd43-475c-a0ff-71eb81a507f2"
     },
