@@ -40,7 +40,7 @@ to release all applications with fastlane, run from root/android
 bundle exec fastlane android release_all \
   continue_on_error:true \
   track:internal \
-  release_status:draft
+  release_status:completed
 ```
 #### iOS
 ```

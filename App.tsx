@@ -11,6 +11,9 @@ import {
 
 function App() {
   useEffect(() => {
+    if (__DEV__) {
+      return;
+    }
     const checkUpdate = async () => {
       try {
         const result = await getAvailableUpdate();

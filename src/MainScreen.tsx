@@ -6,6 +6,7 @@ export const MainScreen = () => {
     return (
         <View style={styles.container}>
             <Text style={styles.text}>Main Screen</Text>
+            <Text>App name: {DeviceInfo.getApplicationName()}</Text>
             <Text>App version: {DeviceInfo.getVersion()}</Text>
             <Text>Bundle ID: {DeviceInfo.getBundleId()}</Text>
         </View>
