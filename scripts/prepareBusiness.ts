@@ -27,7 +27,6 @@ export function getParsedConfig(businessId: string) {
     let parsedConfig: BusinessConfig;
     try {
         parsedConfig = BusinessConfigSchema.parse(config);
-        console.log('parsedConfig', parsedConfig);
     } catch (e) {
         throw new Error(`Failed to parse config for business ${businessId}: ${e instanceof Error ? e.message : 'Unknown error'}`);
     }
@@ -63,4 +62,12 @@ async function copyAndroidResources(businessId: string) {
     await fs.rm(destination, {recursive: true, force: true});
     await fs.mkdir(destination, {recursive: true});
     await fs.cp(source, destination, {recursive: true});
+}
+
+export function getBusinessId() {
+    const argument = process.argv.find((arg: string) =>
+        arg.startsWith('--business='),
+    );
+
+    return argument?.split('=')[1] || 'core';
 }

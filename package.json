@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "android": "tsx scripts/runAndroid.ts",
+    "release-android": "tsx scripts/bundle.ts",
     "ios": "react-native run-ios",
     "prepare-business": "tsx scripts/prepareBusiness.ts",
     "lint": "eslint .",

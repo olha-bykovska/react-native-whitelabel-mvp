@@ -17,6 +17,10 @@ const styles = StyleSheet.create({
         flex: 1,
         justifyContent: "center",
         alignItems: "center",
+        margin: 16,
+        padding: 16,
+        borderWidth: 1,
+        borderRadius: 8,
     },
     text: {
         fontSize: 20,

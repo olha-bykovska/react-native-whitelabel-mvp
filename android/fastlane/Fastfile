@@ -1,0 +1,164 @@
+default_platform(:android)
+
+platform :android do
+  PROJECT_ROOT = File.expand_path("../..", __dir__)
+  BUSINESSES_DIR = File.join(PROJECT_ROOT, "businesses")
+  AAB_PATH = File.join(
+    PROJECT_ROOT,
+    "android/app/build/outputs/bundle/release/app-release.aab"
+  )
+  JSON_KEY_PATH = File.expand_path(
+    "google-play-service-account.json",
+    __dir__
+  )
+
+  private_lane :release_business do |options|
+    business = options[:business].to_s
+    track = (options[:track] || "internal").to_s
+    release_status = (options[:release_status] || "draft").to_s
+
+    UI.user_error!("Business is required") if business.empty?
+
+    business_dir = File.join(BUSINESSES_DIR, business)
+
+    UI.user_error!(
+      "Business directory does not exist: #{business_dir}"
+    ) unless Dir.exist?(business_dir)
+
+    UI.user_error!(
+      "Google Play service account JSON not found: #{JSON_KEY_PATH}"
+    ) unless File.exist?(JSON_KEY_PATH)
+
+    UI.header("Releasing #{business}")
+
+    Dir.chdir(PROJECT_ROOT) do
+      sh(
+        "npm",
+        "run",
+        "release-android",
+        "--",
+        "--business=#{business}"
+      )
+    end
+
+    UI.user_error!(
+      "AAB was not created: #{AAB_PATH}"
+    ) unless File.exist?(AAB_PATH)
+
+    config = read_business_config(business: business)
+    package_name = config.fetch("android").fetch("applicationId")
+
+    UI.message("Business: #{business}")
+    UI.message("Package: #{package_name}")
+    UI.message("Track: #{track}")
+
+    upload_to_play_store(
+      json_key: JSON_KEY_PATH,
+      package_name: package_name,
+      aab: AAB_PATH,
+      track: track,
+      release_status: release_status,
+
+      skip_upload_metadata: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true,
+      skip_upload_changelogs: true
+    )
+
+    UI.success("Released #{business} (#{package_name})")
+  end
+
+  private_lane :read_business_config do |options|
+    business = options[:business]
+
+    config_path = File.join(
+      BUSINESSES_DIR,
+      business,
+      "config.json"
+    )
+
+    UI.user_error!(
+      "Business config not found: #{config_path}"
+    ) unless File.exist?(config_path)
+
+    require "json"
+    JSON.parse(File.read(config_path))
+  end
+
+  desc "Build and release one Android business"
+  lane :release do |options|
+    business = options[:business]
+
+    UI.user_error!(
+      "Usage: fastlane android release business:business1"
+    ) if business.to_s.empty?
+
+    release_business(
+      business: business,
+      track: options[:track],
+      release_status: options[:release_status]
+    )
+  end
+
+  desc "Build and release all Android businesses"
+  lane :release_all do |options|
+    businesses = Dir.children(BUSINESSES_DIR)
+      .select do |entry|
+        Dir.exist?(File.join(BUSINESSES_DIR, entry))
+      end
+      .sort
+
+    UI.user_error!(
+      "No businesses found in #{BUSINESSES_DIR}"
+    ) if businesses.empty?
+
+    UI.message(
+      "Businesses to release: #{businesses.join(', ')}"
+    )
+
+    failures = []
+
+    businesses.each_with_index do |business, index|
+      UI.header(
+        "[#{index + 1}/#{businesses.length}] #{business}"
+      )
+
+      begin
+        release_business(
+          business: business,
+          track: options[:track],
+          release_status: options[:release_status]
+        )
+      rescue => error
+        failures << {
+          business: business,
+          error: error.message
+        }
+
+        UI.error(
+          "Release failed for #{business}: #{error.message}"
+        )
+
+        break unless options[:continue_on_error].to_s == "true"
+      end
+    end
+
+    unless failures.empty?
+      UI.error("Failed releases:")
+
+      failures.each do |failure|
+        UI.error(
+          "#{failure[:business]}: #{failure[:error]}"
+        )
+      end
+
+      UI.user_error!(
+        "#{failures.length} release(s) failed"
+      )
+    end
+
+    UI.success(
+      "Successfully released #{businesses.length} businesses"
+    )
+  end
+end

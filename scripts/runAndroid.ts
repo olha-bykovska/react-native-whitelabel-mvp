@@ -1,14 +1,6 @@
 import { spawnSync } from 'node:child_process';
 import process from 'node:process';
-import prepareBusiness, {getParsedConfig} from "./prepareBusiness";
-
-function getBusinessId() {
-    const argument = process.argv.find((arg: string) =>
-        arg.startsWith('--business='),
-    );
-
-    return argument?.split('=')[1] || 'core';
-}
+import prepareBusiness, {getBusinessId, getParsedConfig} from "./prepareBusiness";
 
 async function run(): Promise<void> {
     const isRelease = process.argv.includes('--release');

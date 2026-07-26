@@ -34,6 +34,9 @@ local.properties
 *.keystore
 !debug.keystore
 .kotlin/
+android/app/upload-key.jks
+android/keystore.properties
+android/fastlane/README.md
 
 # node.js
 #
@@ -52,6 +55,8 @@ yarn-error.log
 **/fastlane/Preview.html
 **/fastlane/screenshots
 **/fastlane/test_output
+*service-account*.json
+play-store-key.json
 
 # Bundle artifact
 *.jsbundle
