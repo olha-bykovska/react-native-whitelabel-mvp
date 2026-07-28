@@ -37,6 +37,7 @@ local.properties
 android/app/upload-key.jks
 android/keystore.properties
 android/fastlane/README.md
+android/gradle/gradle-daemon-jvm.properties
 
 # node.js
 #

@@ -1,13 +1,16 @@
 import React, {useEffect} from "react";
-import {Alert, StatusBar, StyleSheet, View} from 'react-native';
+import {Alert, Platform, StatusBar, StyleSheet, View} from 'react-native';
 import {
   SafeAreaProvider,
 } from 'react-native-safe-area-context';
 import {MainScreen} from "./src/MainScreen";
 import {
-  getAvailableUpdate,
+  getAvailableUpdateKind,
   startAppUpdate,
 } from './src/services/inAppUpdates';
+import SpInAppUpdates from "sp-react-native-in-app-updates";
+
+const inAppUpdates = new SpInAppUpdates(false);
 
 function App() {
   useEffect(() => {
@@ -16,10 +19,24 @@ function App() {
     }
     const checkUpdate = async () => {
       try {
-        const result = await getAvailableUpdate();
-
-        if (!result.shouldUpdate) {
-          return;
+        let onPress;
+        if (Platform.OS === 'android') {
+          const updateKind = await getAvailableUpdateKind();
+          if (updateKind === null) {
+            return;
+          }
+          onPress = () => startAppUpdate(updateKind);
+        } else {
+          const result = await inAppUpdates.checkNeedsUpdate();
+          if (!result.shouldUpdate) {
+            return;
+          }
+          onPress = () => inAppUpdates.startUpdate({
+            title: 'Update available',
+            message: "There is a new version of the app available on the App Store, do you want to update it?",
+            buttonUpgradeText: 'Update',
+            buttonCancelText: 'Cancel',
+          });
         }
 
         Alert.alert(
@@ -32,9 +49,7 @@ function App() {
               },
               {
                 text: 'Update',
-                onPress: () => {
-                  startAppUpdate();
-                },
+                onPress: onPress,
               },
             ],
         );
