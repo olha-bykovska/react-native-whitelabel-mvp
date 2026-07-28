@@ -24,6 +24,9 @@ npm run ios
 
 ### Release
 #### Android
+Before the release, make sure to update the version and to set the same version in android/app/build.gradle,  
+android/app/src/main/res/values/strings.xml and app.json. Todo: automate this.
+
 to release the main application, not whitelabel, run from root and get the aab file.
 ```
 npm run release-android
