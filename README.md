@@ -19,7 +19,14 @@ npm run android -- --business=business1
 #### iOS
 ```
 pod install
+```
+to run the main application on ios, run from the root:
+```
 npm run ios
+```
+to run the whitelabel application for business "business1", run from root
+```
+npm run ios -- --business=business1
 ```
 
 ### Release
@@ -53,6 +60,8 @@ bundle exec fastlane android release_all \
   track:internal \
   release_status:completed
 ```
+#### iOSs
+Not implemented yet.
 
 ### OTA updates
 To release an OTA update for the application, run from root the following command. Platform can be android or ios.

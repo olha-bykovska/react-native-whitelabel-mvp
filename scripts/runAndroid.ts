@@ -11,7 +11,7 @@ async function run(): Promise<void> {
 
     console.log(`Preparing business: ${businessId}`);
 
-    await prepareBusiness(businessId);
+    await prepareBusiness(businessId, 'android');
 
     console.log(`Running Android for business: ${businessId}`);
 

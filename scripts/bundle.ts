@@ -5,7 +5,7 @@ import { promises as fs } from 'node:fs';
 
 async function run(): Promise<void> {
     const businessId = getBusinessId();
-    await prepareBusiness(businessId);
+    await prepareBusiness(businessId, 'android');
     const applicationId = getParsedConfig(businessId).android.applicationId;
 
     const result = spawnSync("./gradlew", [

@@ -5,7 +5,7 @@
   "scripts": {
     "android": "tsx scripts/runAndroid.ts",
     "release-android": "tsx scripts/bundle.ts",
-    "ios": "react-native run-ios",
+    "ios": "tsx scripts/runIos.ts",
     "prepare-business": "tsx scripts/prepareBusiness.ts",
     "lint": "eslint .",
     "start": "react-native start",

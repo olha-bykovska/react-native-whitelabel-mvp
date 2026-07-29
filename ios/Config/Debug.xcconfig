@@ -1,0 +1,2 @@
+#include? "../Pods/Target Support Files/Pods-ReactNativeWhitelabelMVP/Pods-ReactNativeWhitelabelMVP.debug.xcconfig"
+#include "Generated.xcconfig"

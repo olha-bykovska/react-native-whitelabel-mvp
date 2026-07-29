@@ -6,5 +6,6 @@
   },
   "ios": {
     "bundleIdentifier": "com.olha.whitelabel"
-  }
+  },
+  "expoChannel": "core-production"
 }

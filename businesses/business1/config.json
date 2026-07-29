@@ -6,5 +6,6 @@
   },
   "ios": {
     "bundleIdentifier": "com.olha.businessone"
-  }
+  },
+  "expoChannel": "business1-production"
 }

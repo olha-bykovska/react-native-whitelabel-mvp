@@ -5,16 +5,25 @@ import process from 'node:process';
 
 const BusinessConfigSchema = z.object({
     android: z.object({
-        applicationId: z.string().max(100)
+        applicationId: z.string().max(100),
     }),
     ios: z.object({
-        bundleIdentifier: z.string().max(100)
-    })
+        bundleIdentifier: z.string().max(100),
+    }),
+    appName: z.string().max(100),
+    expoChannel: z.string().max(100),
 });
 type BusinessConfig = z.infer<typeof BusinessConfigSchema>;
 
-export default async function prepareBusiness(businessId: string) {
-    await copyAndroidResources(businessId);
+type Platform = 'android' | 'ios';
+export default async function prepareBusiness(businessId: string, platform: Platform) {
+    if (platform === 'android') {
+        await copyAndroidResources(businessId);
+    }
+
+    if (platform === 'ios') {
+        await prepareIosResources(businessId);
+    }
 }
 
 export function getParsedConfig(businessId: string) {
@@ -70,4 +79,52 @@ export function getBusinessId() {
     );
 
     return argument?.split('=')[1] || 'core';
+}
+
+async function prepareIosResources(businessId: string) {
+    const projectRoot = process.cwd();
+    const config: BusinessConfig = getParsedConfig(businessId);
+    const contents = `
+WHITELABEL_BUNDLE_IDENTIFIER = ${config.ios.bundleIdentifier}
+WHITELABEL_APP_NAME = ${config.appName}    
+    `;
+
+    await fs.writeFile('ios/Config/Generated.xcconfig', contents);
+
+    const destination = path.join(
+        projectRoot,
+        'ios',
+        'ReactNativeWhitelabelMVP',
+        'Images.xcassets',
+        'AppIcon.appiconset'
+    );
+    await fs.rm(destination, {
+        recursive: true,
+        force: true,
+    });
+    const source = path.join(
+        projectRoot,
+        'businesses',
+        businessId,
+        'ios',
+        'AppIcon.appiconset',
+    );
+
+    await fs.cp(source, destination, {
+        recursive: true,
+    });
+}
+
+export function getArgumentValue(args: string[], name: string): string | undefined {
+    const prefix = `--${name}=`;
+    const inlineArgument = args.find(argument => argument.startsWith(prefix));
+    if (inlineArgument) {
+        return inlineArgument.slice(prefix.length);
+    }
+
+    const argumentIndex = args.indexOf(`--${name}`);
+    if (argumentIndex !== -1) {
+        return args[argumentIndex + 1];
+    }
+    return undefined;
 }
