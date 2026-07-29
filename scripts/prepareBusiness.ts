@@ -44,6 +44,7 @@ export function getParsedConfig(businessId: string) {
 
 async function copyAndroidResources(businessId: string) {
     const projectRoot = process.cwd();
+    const config: BusinessConfig = getParsedConfig(businessId);
 
     const source = path.join(
         projectRoot,
@@ -71,6 +72,17 @@ async function copyAndroidResources(businessId: string) {
     await fs.rm(destination, {recursive: true, force: true});
     await fs.mkdir(destination, {recursive: true});
     await fs.cp(source, destination, {recursive: true});
+    const contents = `
+<resources>
+    <string name="app_name">${config.appName}</string>
+    <string name="expo_update_request_headers" translatable="false">
+        {"expo-channel-name":"${config.expoChannel}"}
+    </string>
+</resources>
+`;
+    await fs.mkdir(path.join(destination, 'values'), {recursive: true});
+    await fs.writeFile(path.join(destination, 'values', 'strings.xml'), contents);
+
 }
 
 export function getBusinessId() {
@@ -87,6 +99,7 @@ async function prepareIosResources(businessId: string) {
     const contents = `
 WHITELABEL_BUNDLE_IDENTIFIER = ${config.ios.bundleIdentifier}
 WHITELABEL_APP_NAME = ${config.appName}    
+EXPO_CHANNEL_NAME = ${config.expoChannel}
     `;
 
     await fs.writeFile('ios/Config/Generated.xcconfig', contents);

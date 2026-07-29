@@ -12,6 +12,11 @@
     <string>https://u.expo.dev/df914356-dd43-475c-a0ff-71eb81a507f2</string>
     <key>EXUpdatesEnableBsdiffPatchSupport</key>
     <true/>
+    <key>EXUpdatesRequestHeaders</key>
+    <dict>
+        <key>expo-channel-name</key>
+        <string>$(EXPO_CHANNEL_NAME)</string>
+    </dict>
     <key>EXUpdatesRuntimeVersion</key>
     <string>1.0.0</string>
   </dict>
